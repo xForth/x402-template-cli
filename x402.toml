@@ -1,0 +1,42 @@
+[template]
+name = "CLI Tool"
+description = "Professional CLI tool template with argument parsing, colored output, and common utilities"
+version = "0.1.0"
+authors = ["{{ author }}"]
+repository = "https://github.com/{{ author_github }}/{{ project_name }}"
+tags = ["cli", "command-line", "clap", "anyhow"]
+
+[template.min_versions]
+rust = "1.70.0"
+cargo_x402 = "0.1.0"
+
+[parameters.project_name]
+type = "string"
+description = "Project name (use kebab-case)"
+pattern = "^[a-z0-9][a-z0-9-]*[a-z0-9]$"
+default = "my-cli"
+
+[parameters.author]
+type = "string"
+description = "Author name"
+default = "Your Name"
+
+[parameters.author_github]
+type = "string"
+description = "GitHub username"
+default = "github-user"
+
+[parameters.bin_name]
+type = "string"
+description = "Binary name (usually same as project_name)"
+pattern = "^[a-z0-9-]+$"
+default = "{{ project_name }}"
+
+[parameters.short_desc]
+type = "string"
+description = "Short description (one line)"
+default = "A powerful CLI tool"
+
+[files]
+include = ["src/**", "Cargo.toml", ".gitignore", "README.md", "LICENSE"]
+exclude = [".git", "target", "*.lock"]
